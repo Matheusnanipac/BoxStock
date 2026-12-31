@@ -1,25 +1,39 @@
 # 📦 BoxStock
 
-**Sistema Web de Gerenciamento de Estoque**
+### Sistema Web de Gerenciamento de Estoque
 
-O BoxStock é um protótipo de sistema web desenvolvido para facilitar o gerenciamento e o controle de estoque, permitindo organizar produtos e acompanhar suas movimentações de forma prática e intuitiva.
+O **BoxStock** é um sistema web de gerenciamento de estoque desenvolvido para facilitar o controle de produtos e o acompanhamento das movimentações de entrada e saída.
+
+O projeto busca oferecer uma interface intuitiva e ferramentas para organizar as operações de estoque de maneira prática e eficiente.
 
 ## 🚀 Funcionalidades
 
+- 👤 Autenticação de usuários.
 - 📋 Cadastro e gerenciamento de produtos.
-- 👤 Autenticação e gerenciamento de usuários.
-- 📥 Registro de entradas de produtos.
-- 📤 Registro de saídas de produtos.
-- 📊 Consulta e acompanhamento do estoque.
-- 🗂️ Organização das movimentações de estoque.
+- 📥 Registro de entradas no estoque.
+- 📤 Registro de saídas do estoque.
+- 📊 Consulta e acompanhamento dos produtos.
+- 🗂️ Organização das movimentações.
 
-## 🛠️ Tecnologias
+## 🛠️ Tecnologias utilizadas
 
-- JavaScript
+**Backend**
+
 - Node.js
+- Express 5
+- MySQL2
+- Express Session
+- Multer
+
+**Frontend**
+
 - HTML5
 - CSS3
-- Banco de dados (tecnologia a confirmar)
+- JavaScript
+
+**Banco de dados**
+
+- MySQL
 
 ## 📂 Estrutura do projeto
 
@@ -45,46 +59,48 @@ BoxStock/
 └── .gitignore
 ```
 
-## ⚙️ Como executar o projeto
+## ⚙️ Instalação e execução
 
-**1. Clone o repositório**
+### 1. Clone o repositório
 
 ```bash
 git clone https://github.com/Matheusnanipac/BoxStock.git
 ```
 
-**2. Entre na pasta**
+### 2. Acesse a pasta
 
 ```bash
 cd BoxStock
 ```
 
-**3. Instale as dependências**
+### 3. Instale as dependências
 
 ```bash
 npm install
 ```
 
-**4. Configure o banco de dados**
+### 4. Configure o banco de dados
 
-Configure as informações de conexão conforme as definições do projeto.
+Configure o MySQL e ajuste as informações de conexão conforme as configurações utilizadas no arquivo `db.js`.
 
-**5. Inicie a aplicação**
+### 5. Inicie o servidor
 
 ```bash
 node server.js
 ```
 
-## 🎯 Objetivo
+Acesse a aplicação pelo endereço local configurado no servidor.
 
-Este projeto foi desenvolvido como parte da minha jornada de aprendizado e evolução na área de desenvolvimento de software, com foco na construção de aplicações web e na aplicação de conceitos de programação e gerenciamento de dados.
+## 🎯 Objetivo do projeto
+
+O BoxStock foi desenvolvido como um projeto de aprendizado e aplicação prática de conhecimentos em desenvolvimento web, integração com banco de dados e construção de sistemas de gerenciamento.
 
 ## 👨‍💻 Desenvolvedor
 
 **Matheus Nani**
 
-GitHub: [@Matheusnanipac](https://github.com/Matheusnanipac)
+- GitHub: [@Matheusnanipac](https://github.com/Matheusnanipac)
 
 ---
 
-⭐ Se gostou do projeto, deixe uma estrela no repositório!
+⭐ Se gostou do projeto, considere deixar uma estrela no repositório!
