@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BoxStock</title>
+
+    <link rel="stylesheet" href="/css/app.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <nav>
+      <h2>BoxStock</h2>
+      <p id="usuarioLogado"></p>
+
+      <button data-tela="telaSaidas" class="ativo">
+        <span class="material-symbols-outlined">outbox</span>
+        Saída de mercadorias
+      </button>
+
+      <button data-tela="telaEntradas">
+        <span class="material-symbols-outlined">move_to_inbox</span>
+        Entrada de mercadorias
+      </button>
+
+      <button data-tela="estoque">
+        <span class="material-symbols-outlined">inventory_2</span>
+        Estoque
+      </button>
+
+      <button data-tela="telaMarcas">
+        <span class="material-symbols-outlined">sell</span>
+        Marcas
+      </button>
+
+      <button data-tela="telaFuncionarios">
+        <span class="material-symbols-outlined">group</span>
+        Funcionários
+      </button>
+
+      <a href="/logout">
+        <span class="material-symbols-outlined">logout</span>
+        Sair
+      </a>
+    </nav>
+
+    <main>
+      <p id="aviso"></p>
+
+      <section id="telaSaidas">
+        <h1>Saída de mercadorias</h1>
+
+        <div class="saida-topo">
+          <input
+            id="buscaSaida"
+            size="38"
+            placeholder="Código de barras, código ou nome"
+            autocomplete="off"
+          />
+          <select
+            name="peca_id"
+            id="selectPecasSaida"
+            form="formSaida"
+            required
+          ></select>
+        </div>
+
+        <div class="saida-card" id="infoSaldoSaida">
+          <span>Selecione uma peça para ver estoque, preço e subtotal.</span>
+        </div>
+
+        <form id="formSaida" class="form-saida-linha">
+          <input
+            name="quantidade"
+            id="qtdSaida"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Qtd."
+            required
+          />
+          <input name="motivo" placeholder="Motivo / OS / Cliente (opcional)" />
+          <button type="submit">Registrar saída</button>
+        </form>
+
+        <h2 class="subtitulo">Últimas saídas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Código</th>
+              <th>Peça</th>
+              <th>Marca</th>
+              <th>Estoque</th>
+              <th>Qtd.</th>
+              <th>Valor un.</th>
+              <th>Total</th>
+              <th>Responsável</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody id="listaSaidas"></tbody>
+        </table>
+      </section>
+
+      <section id="telaEntradas" hidden>
+        <h1>Entrada de mercadorias</h1>
+
+        <div class="modo-entrada">
+          <button type="button" id="btnModoExistente" class="ativo">
+            Peça existente
+          </button>
+          <button type="button" id="btnModoNovo">
+            Cadastrar e dar entrada
+          </button>
+        </div>
+
+        <form id="formEntrada">
+          <input type="hidden" name="modo" id="modoEntrada" value="existente" />
+
+          <div id="blocoEntradaExistente">
+            <div class="saida-topo">
+              <input
+                id="buscaEntrada"
+                size="38"
+                placeholder="Código de barras, código ou nome"
+                autocomplete="off"
+              />
+              <select name="peca_id" id="selectPecasEntrada"></select>
+            </div>
+
+            <div class="saida-card" id="infoSaldoEntrada">
+              <span
+                >Selecione uma peça para ver estoque, custo e subtotal.</span
+              >
+            </div>
+          </div>
+
+          <div id="blocoEntradaNovo" class="grade-novo-entrada" hidden>
+            <input name="codigo_barras" placeholder="Código de barras" />
+
+            <input
+              name="nome"
+              id="novoNomeEntrada"
+              placeholder="Nome da peça"
+            />
+
+            <select name="marca_id" id="selectMarcasEntrada"></select>
+
+            <input
+              name="preco_custo"
+              id="novoCustoEntrada"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Preço de custo"
+            />
+
+            <input
+              name="preco_venda"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Preço de venda"
+            />
+
+            <input
+              name="foto"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            />
+          </div>
+
+          <div class="form-saida-linha">
+            <input
+              name="quantidade"
+              id="qtdEntrada"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Qtd."
+              required
+            />
+
+            <input
+              name="custo_unitario"
+              id="custoEntrada"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Custo un. (opcional)"
+            />
+
+            <input
+              name="documento"
+              placeholder="NF / Fornecedor / Motivo (opcional)"
+            />
+
+            <button type="submit">Registrar entrada</button>
+          </div>
+        </form>
+
+        <h2 class="subtitulo">Últimas entradas</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Código</th>
+              <th>Peça</th>
+              <th>Marca</th>
+              <th>Estoque</th>
+              <th>Qtd.</th>
+              <th>Custo un.</th>
+              <th>Total</th>
+              <th>Responsável</th>
+              <th>NF / Motivo</th>
+            </tr>
+          </thead>
+          <tbody id="listaEntradas"></tbody>
+        </table>
+      </section>
+
+      <section id="estoque" hidden>
+        <h1>Estoque</h1>
+
+        <input
+          id="busca"
+          size="45"
+          placeholder="Nome, código ou leia o código de barras"
+        />
+
+        <table>
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Código</th>
+              <th>Nome</th>
+              <th>Marca</th>
+              <th>Qtd.</th>
+              <th>Custo</th>
+              <th>Preço</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </section>
+
+      <section id="telaMarcas" hidden>
+        <h1>Marcas</h1>
+
+        <form id="formMarca">
+          <input name="nome" placeholder="Nome da marca" required />
+          <button>Salvar marca</button>
+        </form>
+
+        <h2 class="subtitulo">Cadastradas</h2>
+
+        <div class="barra-filtro">
+          <input id="buscaMarca" placeholder="Filtrar por número ou nome" />
+
+          <label>
+            Ordenar por:
+            <select id="ordemMarcas">
+              <option value="numero">Número</option>
+              <option value="nome">Nome</option>
+            </select>
+          </label>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Marca</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaMarcas"></tbody>
+        </table>
+      </section>
+
+      <section id="telaFuncionarios" hidden>
+        <h1>Funcionários</h1>
+
+        <form id="formFuncionario">
+          <input name="usuario" placeholder="Usuário de login" required />
+
+          <input
+            name="senha"
+            type="password"
+            placeholder="Senha inicial (mín. 4)"
+            minlength="4"
+            required
+          />
+
+          <button>Criar funcionário</button>
+        </form>
+
+        <h2 class="subtitulo">Cadastrados</h2>
+
+        <div class="barra-filtro">
+          <input
+            id="buscaFuncionario"
+            placeholder="Filtrar por número ou nome"
+          />
+
+          <label>
+            Ordenar por:
+            <select id="ordemFuncionarios">
+              <option value="numero">Número</option>
+              <option value="nome">Nome</option>
+            </select>
+          </label>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Usuário</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaFuncionarios"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <dialog id="modalEditar">
+      <h2>Editar peça</h2>
+
+      <form id="formEditarPeca">
+        <input type="hidden" name="id" />
+        <input name="codigo_barras" placeholder="Código de barras" />
+        <input name="nome" placeholder="Nome" required />
+        <select name="marca_id" id="selectMarcasEditar"></select>
+
+        <input
+          name="quantidade"
+          type="number"
+          step="1"
+          placeholder="Quantidade"
+          required
+        />
+
+        <input
+          name="preco_custo"
+          type="number"
+          step="0.01"
+          min="0"
+          placeholder="Preço de custo"
+        />
+
+        <input
+          name="preco_venda"
+          type="number"
+          step="0.01"
+          min="0"
+          placeholder="Preço de venda"
+        />
+
+        <input
+          name="foto"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+        />
+
+        <div class="acoes-modal">
+          <button type="button" class="btn-secundario" id="cancelarEdicao">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn-primario">Salvar alterações</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="modalEditarMarca">
+      <h2>Editar marca</h2>
+
+      <form id="formEditarMarca">
+        <input type="hidden" name="id" />
+        <input name="nome" placeholder="Nome da marca" required />
+
+        <div class="acoes-modal">
+          <button type="button" class="btn-secundario" id="cancelarEdicaoMarca">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn-primario">Salvar alterações</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="modalEditarFuncionario">
+      <h2>Editar funcionário</h2>
+
+      <form id="formEditarFuncionario">
+        <input type="hidden" name="id" />
+        <input name="usuario" placeholder="Usuário de login" required />
+
+        <input
+          name="senha"
+          type="password"
+          placeholder="Nova senha (opcional, mín. 4)"
+          minlength="4"
+        />
+
+        <p class="dica">Deixe a senha em branco para manter a atual.</p>
+
+        <div class="acoes-modal">
+          <button type="button" class="btn-secundario" id="cancelarEdicaoFunc">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn-primario">Salvar alterações</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/cadastro.js"></script>
+    <script src="/js/estoque.js"></script>
+    <script src="/js/entradas.js"></script>
+    <script src="/js/saidas.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>
